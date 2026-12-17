@@ -923,3 +923,210 @@
   </script>
 </body>
 </html>
+
+
+
+
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0648bd" />
+  <title>About Amit Kothari &amp; Prism Academy</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; scroll-padding-top: 110px; }
+    body { margin: 0; color: #102754; font-family: Arial, Helvetica, sans-serif; }
+    .topbar { position: fixed; z-index: 50; inset: 0 0 auto; width: 100%; height: 100px; display: flex; align-items: center; justify-content: space-between; gap: 35px; padding-inline: max(24px, calc((100% - 1510px) / 2)); background: transparent; transition: background-color .25s ease, box-shadow .25s ease, backdrop-filter .25s ease; }
+    .topbar.is-scrolled { background: rgba(255,255,255,.97); box-shadow: 0 6px 24px rgba(4,35,91,.1); backdrop-filter: blur(12px); }
+    .brand { display: block; width: clamp(132px, 12vw, 190px); flex: 0 0 clamp(132px, 12vw, 190px); line-height: 0; }
+    .brand img { width: 100%; height: 82px; object-fit: contain; object-position: left center; }
+    nav { display: flex; align-items: center; gap: clamp(20px, 2.15vw, 39px); }
+    nav a { position: relative; color: #07194f; font-size: 18px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+    nav a:hover, nav a[aria-current="page"] { color: #064cda; }
+    nav a[aria-current="page"]::after { position: absolute; right: 0; bottom: -14px; left: 0; height: 3px; border-radius: 3px; background: #1459ef; content: ''; }
+    nav a .chevron { display: inline-block; width: 8px; height: 8px; margin: 0 0 3px 7px; border-right: 2px solid; border-bottom: 2px solid; transform: rotate(45deg); }
+    .login { display: inline-flex; min-width: 130px; height: 52px; align-items: center; justify-content: center; gap: 16px; border-radius: 30px; color: #fff; background: #064bc9; font-size: 18px; font-weight: 700; text-decoration: none; }
+    .login span { font-size: 25px; font-weight: 400; line-height: 1; }
+    .mobile-menu { display: none; }
+    .intro { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(270px, .6fr); align-items: center; gap: clamp(36px, 7vw, 100px); padding: clamp(150px, 19vh, 210px) max(6%, calc((100% - 1240px) / 2)) 76px; background: radial-gradient(ellipse at 92% 8%, #dceaff 0, transparent 34%), #f5f8fd; }
+    .intro-copy { max-width: 780px; }
+    .eyebrow { margin: 0 0 16px; color: #0755d9; font-size: 14px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { margin: 0; color: #102754; font-family: Georgia, serif; font-size: clamp(42px, 6vw, 72px); font-weight: 500; line-height: 1.04; letter-spacing: -1.8px; }
+    h1 span { color: #0755d9; }
+    .intro-copy > p:not(.eyebrow) { margin: 22px 0 0; color: #465a79; font-size: clamp(16px, 1.35vw, 18px); line-height: 1.78; }
+    .mission { margin-top: 28px; padding: 20px 22px; border-left: 4px solid #efa600; border-radius: 0 14px 14px 0; color: #243d64; background: #e8f0ff; font-size: 18px; font-weight: 700; line-height: 1.6; }
+    .mission strong { display: block; margin-bottom: 5px; color: #0755d9; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+    .mentor-profile { display: grid; gap: 18px; }
+    .mentor-portrait { position: relative; min-height: 450px; margin: 0; overflow: hidden; border-radius: 28px; background: linear-gradient(145deg, #1268e8, #082b70); box-shadow: 0 24px 55px rgba(4,54,143,.2); }
+    .mentor-portrait img { display: block; width: 100%; height: 100%; min-height: 450px; object-fit: cover; object-position: center top; }
+    .mentor-portrait figcaption { position: absolute; right: 0; bottom: 0; left: 0; padding: 58px 24px 22px; color: white; background: linear-gradient(transparent, rgba(5,24,61,.92)); }
+    .mentor-portrait figcaption strong { display: block; font-family: Georgia, serif; font-size: 27px; font-weight: 500; }
+    .mentor-portrait figcaption span { display: block; margin-top: 5px; color: #e0ebff; font-size: 14px; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .stats div { padding: 16px; border: 1px solid #dce7f8; border-radius: 15px; background: white; }
+    .stats strong { display: block; color: #0755d9; font-size: 21px; }
+    .stats span { display: block; margin-top: 5px; color: #526582; font-size: 12px; line-height: 1.45; }
+    .impact { padding: clamp(64px, 8vw, 100px) max(6%, calc((100% - 1120px) / 2)); color: #102754; background: #fff; }
+    .impact-inner { max-width: 1120px; margin: 0 auto; }
+    .impact .eyebrow { margin-bottom: 12px; }
+    .impact h2 { max-width: 800px; margin: 0; font-family: Georgia, serif; font-size: clamp(34px, 4.5vw, 54px); font-weight: 500; line-height: 1.12; letter-spacing: -.8px; }
+    .impact-lead { max-width: 850px; margin: 20px 0 0; color: #465a79; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.8; }
+    .impact-columns { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; margin-top: 30px; }
+    .impact-point { padding: 22px 24px; border: 1px solid #e0eafa; border-radius: 16px; color: #465a79; background: #f5f8fd; font-size: 16px; line-height: 1.75; }
+    .impact-point strong { color: #0755d9; }
+    .impact-close { margin: 28px 0 0; color: #0755d9; font-size: clamp(19px, 2vw, 24px); font-weight: 700; line-height: 1.5; }
+    .community { padding: clamp(64px, 8vw, 100px) max(6%, calc((100% - 1240px) / 2)); background: linear-gradient(135deg, #eaf3ff, #f7f9fd 65%, #e5efff); }
+    .community-inner { display: grid; max-width: 1240px; margin: 0 auto; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: clamp(34px, 6vw, 76px); align-items: center; }
+    .community h2 { margin: 0; font-family: Georgia, serif; font-size: clamp(34px, 4.2vw, 52px); font-weight: 500; line-height: 1.14; }
+    .community h3 { margin: 14px 0 0; color: #0755d9; font-size: clamp(19px, 2vw, 24px); line-height: 1.4; }
+    .community-copy > p:not(.eyebrow) { margin: 17px 0 0; color: #465a79; font-size: 16px; line-height: 1.75; }
+    .community-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+    .community-button { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 10px; padding: 0 21px; border: 1px solid #0755d9; border-radius: 28px; color: #fff; background: #0755d9; font-size: 15px; font-weight: 700; text-decoration: none; transition: transform .2s ease, box-shadow .2s ease; }
+    .community-button.secondary { color: #0755d9; background: #fff; }
+    .community-button:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(7,85,217,.18); }
+    .community-carousel { min-width: 0; }
+    .community-window { overflow: hidden; border-radius: 24px; background: #dceaff; box-shadow: 0 20px 45px rgba(7,51,130,.16); }
+    .community-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .community-track::-webkit-scrollbar { display: none; }
+    .community-slide { position: relative; min-width: 100%; aspect-ratio: 1.18; overflow: hidden; scroll-snap-align: start; }
+    .community-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .community-slide figcaption { position: absolute; right: 0; bottom: 0; left: 0; padding: 46px 22px 18px; color: white; background: linear-gradient(transparent, rgba(5,24,61,.82)); font-size: 16px; font-weight: 700; }
+    .community-slide figure { height: 100%; margin: 0; }
+    .community-carousel-controls { display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 17px; }
+    .community-carousel-controls button { width: 40px; height: 40px; border: 1px solid #d4e0f2; border-radius: 50%; color: #0755d9; background: white; font-size: 21px; cursor: pointer; }
+    .community-carousel-controls button:hover { color: white; background: #0755d9; }
+    .community-dots { display: flex; gap: 7px; }
+    .community-dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: #b9c9e2; cursor: pointer; }
+    .community-dots button[aria-current="true"] { width: 22px; border-radius: 9px; background: #0755d9; }
+    @media (max-width: 1100px) { .topbar { padding-inline: 3.5%; gap: 20px; } nav { gap: 15px; } nav a { font-size: 14px; } .login { min-width: 100px; height: 45px; font-size: 15px; } }
+    @media (max-width: 850px) { .topbar > nav, .topbar > .login { display: none; } .mobile-menu { position: relative; display: block; margin-left: auto; } .mobile-menu > summary { display: grid; width: 44px; height: 42px; place-content: center; gap: 5px; border-radius: 12px; background: #064bc9; cursor: pointer; list-style: none; } .mobile-menu > summary::-webkit-details-marker { display: none; } .mobile-menu > summary span { display: block; width: 21px; height: 2px; border-radius: 2px; background: white; } .mobile-menu nav { position: absolute; z-index: 5; top: 51px; right: 0; display: flex; width: min(280px, calc(100vw - 28px)); padding: 13px; flex-direction: column; align-items: stretch; gap: 0; border: 1px solid rgba(8,41,111,.12); border-radius: 16px; background: rgba(255,255,255,.98); box-shadow: 0 12px 32px rgba(4,35,91,.2); } .mobile-menu nav a { padding: 12px 10px; border-bottom: 1px solid rgba(8,41,111,.09); font-size: 16px; } .mobile-menu nav a[aria-current="page"]::after { display: none; } .mobile-menu nav .login { display: flex; width: 100%; margin-top: 11px; border: 0; color: white; justify-content: center; } .intro { grid-template-columns: 1fr; min-height: auto; padding: 150px 24px 70px; } .mentor-profile { grid-template-columns: minmax(220px,.8fr) minmax(250px,1fr); align-items: stretch; max-width: 680px; } .mentor-portrait, .mentor-portrait img { min-height: 390px; } .community-inner { grid-template-columns: 1fr; } }
+    @media (max-width: 620px) { .topbar { height: 90px; padding-inline: 16px; gap: 8px; } .brand { width: 190px; flex-basis: 190px; } .brand img { height: 75px; } .intro { padding: 132px 20px 54px; } .impact, .community { padding: 56px 20px; } .impact-columns { grid-template-columns: 1fr; gap: 12px; margin-top: 22px; } .impact-point { padding: 18px; } .community-actions { flex-direction: column; align-items: stretch; } h1 { font-size: 45px; } .mentor-profile { grid-template-columns: 1fr; } .mentor-portrait, .mentor-portrait img { min-height: 400px; max-height: 540px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar" id="site-header">
+    <a class="brand" href="index.html#home" aria-label="Prism Academy home"><img src="https://res.cloudinary.com/fmwapqrc/image/upload/v1797417348/WhatsApp_Image_2026-12-16_at_12.20.29_PM_1.png" alt="Prism Academy" /></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#home">Home</a><a href="about.html" aria-current="page">About Us</a><a href="index.html#programs">Our Programs <i class="chevron"></i></a><a href="#">ICH</a><a href="#">Prism Funnels</a><a href="#">Resources <i class="chevron"></i></a><a href="index.html#contact">Contact</a>
+    </nav>
+    <a class="login" href="#">Login <span>→</span></a>
+    <details class="mobile-menu">
+      <summary aria-label="Open navigation menu"><span></span><span></span><span></span></summary>
+      <nav aria-label="Mobile navigation">
+        <a href="index.html#home">Home</a><a href="about.html" aria-current="page">About Us</a><a href="index.html#programs">Our Programs <i class="chevron"></i></a><a href="#">ICH</a><a href="#">Prism Funnels</a><a href="#">Resources <i class="chevron"></i></a><a href="index.html#contact">Contact</a>
+        <a class="login" href="#">Login <span>→</span></a>
+      </nav>
+    </details>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="intro-title">
+      <div class="intro-copy">
+        <p class="eyebrow">About Prism Academy · Founder &amp; Mentor</p>
+        <h1 id="intro-title">Meet <span>Amit Kothari</span></h1>
+        <p>Amit Kothari is one of India’s leading mentors for financial and insurance professionals. With over 24 years of industry experience, he has trained more than 2,50,000 professionals across India through workshops, mentorship programs, and high-performance business systems.</p>
+        <p>As Founder of Prism Academy Ventures Pvt. Ltd. and communities like I Champions Hub, Amit helps advisors generate leads online, build strong personal brands, and grow their businesses with modern digital tools. His practical frameworks and inspiring training have made him a keynote speaker for leading insurance companies and professional platforms across the country.</p>
+        <p>Prism Academy brings this experience together through practical training, expert mentorship, digital marketing strategies, and business growth solutions—helping financial professionals turn knowledge into confident action and lasting progress.</p>
+        <div class="mission"><strong>His mission</strong>To produce world-class financial professionals who create wealth, impact, and legacies.</div>
+      </div>
+      <aside class="mentor-profile" aria-label="Amit Kothari, Founder of Prism Academy">
+        <figure class="mentor-portrait">
+          <img src="https://drive.google.com/thumbnail?id=1rK2OsrzclqQIqgsCbbFd2QHUC5qlQsBE&amp;sz=w1000" alt="Amit Kothari, Founder of Prism Academy Ventures Pvt. Ltd." />
+          <figcaption><strong>Amit Kothari</strong><span>Founder, Prism Academy Ventures Pvt. Ltd.</span></figcaption>
+        </figure>
+        <div class="stats"><div><strong>24+ years</strong><span>Industry experience</span></div><div><strong>2,50,000+</strong><span>Professionals trained across India</span></div></div>
+      </aside>
+    </section>
+    <section class="impact" aria-labelledby="impact-title">
+      <div class="impact-inner">
+        <p class="eyebrow">Our Impact &amp; Achievements</p>
+        <h2 id="impact-title">Creating Impact. Empowering Professionals. Building Success.</h2>
+        <p class="impact-lead">At Prism Academy, our success is measured by the growth of the professionals and businesses we empower. Through practical training, expert mentorship, business strategies, and innovative learning experiences, we help financial professionals build stronger businesses and achieve their goals.</p>
+        <div class="impact-columns">
+          <div class="impact-point">With the vision and leadership of <strong>Amit Kothari</strong>, Prism Academy brings together learning, technology, and professional development to create meaningful opportunities for growth.</div>
+          <div class="impact-point">Through our initiatives, including <strong>I Champions Hub (ICH)</strong>, we are building a connected community of financial professionals where knowledge is shared, skills are developed, and success is encouraged.</div>
+          <div class="impact-point">Our focus is not just on delivering training but on helping professionals turn knowledge into action and action into measurable results.</div>
+          <div class="impact-point"><strong>Together, we are shaping the future of professional learning and business growth.</strong></div>
+        </div>
+      </div>
+    </section>
+    <section class="community" aria-labelledby="community-title">
+      <div class="community-inner">
+        <div class="community-copy">
+          <p class="eyebrow">Join Our Community</p>
+          <h2 id="community-title">Be a Part of Something Bigger.</h2>
+          <h3>Together, We Learn. Together, We Grow. Together, We Succeed.</h3>
+          <p>Join the Prism Academy community and become part of a growing network of financial professionals, entrepreneurs, and lifelong learners.</p>
+          <p>Through expert mentorship, practical training, business strategies, and initiatives like <strong>I Champions Hub (ICH)</strong>, we help you gain the knowledge, skills, and confidence to take your professional journey to the next level.</p>
+          <p>Your growth journey starts with the right community. Let’s build success together!</p>
+          <div class="community-actions">
+            <a class="community-button" href="index.html#contact">Join Our Community <span aria-hidden="true">→</span></a>
+            <a class="community-button secondary" href="index.html#programs">Explore Our Programs <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="community-carousel" id="community-carousel" aria-label="Prism Academy community and learning photos">
+          <div class="community-window">
+            <div class="community-track">
+              <div class="community-slide"><figure><img src="https://images.unsplash.com/photo-1521737711867-e3b97375b655?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Professionals learning and collaborating together" loading="lazy" decoding="async"><figcaption>Learn and grow together</figcaption></figure></div>
+              <div class="community-slide"><figure><img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Instructor leading a practical training session" loading="lazy" decoding="async"><figcaption>Build skills with expert guidance</figcaption></figure></div>
+              <div class="community-slide"><figure><img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Business professionals sharing ideas in a meeting" loading="lazy" decoding="async"><figcaption>Connect with a community of professionals</figcaption></figure></div>
+            </div>
+          </div>
+          <div class="community-carousel-controls" aria-label="Community image navigation">
+            <button type="button" class="community-previous" aria-label="Previous image">‹</button>
+            <div class="community-dots" aria-label="Choose an image">
+              <button type="button" aria-label="Show image 1" aria-current="true"></button>
+              <button type="button" aria-label="Show image 2" aria-current="false"></button>
+              <button type="button" aria-label="Show image 3" aria-current="false"></button>
+            </div>
+            <button type="button" class="community-next" aria-label="Next image">›</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script>
+    const siteHeader = document.getElementById('site-header');
+    const updateHeader = () => siteHeader.classList.toggle('is-scrolled', window.scrollY > 24);
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    updateHeader();
+    document.querySelectorAll('.mobile-menu nav a').forEach((link) => {
+      link.addEventListener('click', () => document.querySelector('.mobile-menu').removeAttribute('open'));
+    });
+    const communityCarousel = document.getElementById('community-carousel');
+    const communityTrack = communityCarousel.querySelector('.community-track');
+    const communitySlides = [...communityCarousel.querySelectorAll('.community-slide')];
+    const communityDots = [...communityCarousel.querySelectorAll('.community-dots button')];
+    let communityIndex = 0;
+    let communityPaused = false;
+    const showCommunitySlide = (index, behavior = 'smooth') => {
+      communityIndex = (index + communitySlides.length) % communitySlides.length;
+      communityTrack.scrollTo({ left: communityIndex * communityTrack.clientWidth, behavior });
+      communityDots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === communityIndex)));
+    };
+    communityCarousel.querySelector('.community-previous').addEventListener('click', () => showCommunitySlide(communityIndex - 1));
+    communityCarousel.querySelector('.community-next').addEventListener('click', () => showCommunitySlide(communityIndex + 1));
+    communityDots.forEach((dot, i) => dot.addEventListener('click', () => showCommunitySlide(i)));
+    communityTrack.addEventListener('scroll', () => {
+      communityIndex = Math.max(0, Math.min(communitySlides.length - 1, Math.round(communityTrack.scrollLeft / communityTrack.clientWidth)));
+      communityDots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === communityIndex)));
+    }, { passive: true });
+    communityCarousel.addEventListener('pointerenter', () => { communityPaused = true; });
+    communityCarousel.addEventListener('pointerleave', () => { communityPaused = false; });
+    communityCarousel.addEventListener('focusin', () => { communityPaused = true; });
+    communityCarousel.addEventListener('focusout', (event) => {
+      if (!communityCarousel.contains(event.relatedTarget)) communityPaused = false;
+    });
+    window.addEventListener('resize', () => showCommunitySlide(communityIndex, 'auto'));
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.setInterval(() => {
+        if (!communityPaused && !document.hidden) showCommunitySlide(communityIndex + 1);
+      }, 4500);
+    }
+  </script>
+</body>
+</html>
+
